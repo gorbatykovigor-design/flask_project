@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Перевірка бронювань</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8f5f2, #ece5dd);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: #fff;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 12px 30px rgba(0,0,0,.15);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #4b2e2e;
+            font-size: 34px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        thead {
+            background: #5c4033;
+            color: white;
+        }
+
+        thead th {
+            padding: 15px;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8f8f8;
+        }
+
+        tbody tr:hover {
+            background: #f2ece8;
+        }
+
+        td {
+            text-align: center;
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .delete-btn:hover {
+            background: #b52b27;
+        }
+
+        .empty {
+            text-align: center;
+            font-size: 22px;
+            color: #666;
+            padding: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📋 Список бронювань</h1>
+
+    {% if all_reservations %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ім'я</th>
+                <th>Email</th>
+                <th>Дата</th>
+                <th>Час</th>
+                <th>Дія</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for reserv in all_reservations %}
+
+        <tr>
+            <td>{{ reserv.id }}</td>
+            <td>{{ reserv.user.nickname }}</td>
+            <td>{{ reserv.user.email }}</td>
+            <td>{{ reserv.time_start.strftime("%d.%m.%Y") }}</td>
+            <td>{{ reserv.time_start.strftime("%H:%M") }}</td>
+
+            <td>
+                <form method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="hidden" name="reserv_id" value="{{ reserv.id }}">
+
+                    <button
+                        type="submit"
+                        class="delete-btn"
+                        onclick="return confirm('Ви точно хочете видалити це бронювання?');">
+                        🗑 Видалити
+                    </button>
+                </form>
+            </td>
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+    </table>
+
+    {% else %}
+
+    <p class="empty">📭 Бронювань поки що немає.</p>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

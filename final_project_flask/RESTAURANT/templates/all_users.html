@@ -1,0 +1,181 @@
+```html
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Усі користувачі | Luna Bistro</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Segoe UI",sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg,#0f172a,#1e293b,#111827);
+            color:white;
+            padding:40px 20px;
+        }
+
+        .container{
+            max-width:1000px;
+            margin:auto;
+            background:rgba(255,255,255,.08);
+            backdrop-filter:blur(16px);
+            border:1px solid rgba(255,255,255,.15);
+            border-radius:20px;
+            padding:30px;
+            box-shadow:0 20px 45px rgba(0,0,0,.4);
+        }
+
+        h1{
+            text-align:center;
+            color:#fbbf24;
+            margin-bottom:30px;
+            font-size:2rem;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        thead{
+            background:#f59e0b;
+            color:#111827;
+        }
+
+        th,
+        td{
+            padding:15px;
+            text-align:left;
+            border-bottom:1px solid rgba(255,255,255,.08);
+        }
+
+        tbody tr{
+            transition:.3s;
+        }
+
+        tbody tr:hover{
+            background:rgba(255,255,255,.08);
+        }
+
+        td:first-child{
+            color:#fbbf24;
+            font-weight:bold;
+        }
+
+        .empty{
+            text-align:center;
+            color:#d1d5db;
+            padding:40px;
+            font-size:18px;
+        }
+
+        @media(max-width:800px){
+
+            table,
+            thead,
+            tbody,
+            tr,
+            th,
+            td{
+                display:block;
+            }
+
+            thead{
+                display:none;
+            }
+
+            tr{
+                background:rgba(255,255,255,.08);
+                margin-bottom:20px;
+                border-radius:15px;
+                padding:15px;
+            }
+
+            td{
+                display:flex;
+                justify-content:space-between;
+                border:none;
+                padding:10px 0;
+            }
+
+            td::before{
+                font-weight:bold;
+                color:#fbbf24;
+            }
+
+            td:nth-child(1)::before{
+                content:"ID";
+            }
+
+            td:nth-child(2)::before{
+                content:"Нікнейм";
+            }
+
+            td:nth-child(3)::before{
+                content:"Email";
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+{% include '_admin_navigation.html' %}
+
+<div class="container">
+
+    <h1>👥 Усі користувачі</h1>
+
+    {% if all_users %}
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Нікнейм</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for user in all_users %}
+
+        <tr>
+
+            <td>{{ user.id }}</td>
+
+            <td>{{ user.nickname }}</td>
+
+            <td>{{ user.email }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <div class="empty">
+        👤 Користувачів поки що немає.
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+```

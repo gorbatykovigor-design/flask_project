@@ -1,0 +1,148 @@
+```html
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мої замовлення | Luna Bistro</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Segoe UI",sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg,#0f172a,#1e293b,#111827);
+            color:white;
+            display:flex;
+            justify-content:center;
+            padding:50px 20px;
+        }
+
+        .container{
+            width:700px;
+            max-width:100%;
+        }
+
+        h1{
+            text-align:center;
+            color:#fbbf24;
+            margin-bottom:35px;
+            font-size:2.2rem;
+        }
+
+        .order-card{
+            background:rgba(255,255,255,.08);
+            backdrop-filter:blur(14px);
+            border:1px solid rgba(255,255,255,.15);
+            border-radius:18px;
+            padding:20px 25px;
+            margin-bottom:20px;
+            box-shadow:0 10px 30px rgba(0,0,0,.35);
+            transition:.3s;
+        }
+
+        .order-card:hover{
+            transform:translateY(-4px);
+            box-shadow:0 15px 35px rgba(0,0,0,.45);
+        }
+
+        .order-id{
+            color:#fbbf24;
+            font-size:20px;
+            margin-bottom:10px;
+            font-weight:bold;
+        }
+
+        .order-time{
+            color:#d1d5db;
+            margin-bottom:20px;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:12px 20px;
+            border-radius:10px;
+            text-decoration:none;
+            background:linear-gradient(135deg,#f59e0b,#fbbf24);
+            color:#111827;
+            font-weight:bold;
+            transition:.3s;
+        }
+
+        .btn:hover{
+            transform:translateY(-2px);
+            box-shadow:0 8px 20px rgba(245,158,11,.4);
+        }
+
+        .empty{
+            text-align:center;
+            padding:50px;
+            background:rgba(255,255,255,.08);
+            border-radius:18px;
+            color:#d1d5db;
+        }
+
+        @media(max-width:600px){
+
+            h1{
+                font-size:1.8rem;
+            }
+
+            .order-card{
+                padding:18px;
+            }
+
+            .btn{
+                width:100%;
+                text-align:center;
+            }
+
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🌙 Мої замовлення</h1>
+
+    {% if us_orders %}
+
+        {% for order in us_orders %}
+
+        <div class="order-card">
+
+            <div class="order-id">
+                Замовлення №{{ order.id }}
+            </div>
+
+            <div class="order-time">
+                📅 {{ order.order_time }}
+            </div>
+
+            <a class="btn" href="/my_order/{{ order.id }}">
+                Переглянути деталі
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            🍽️ У вас поки що немає замовлень.
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+```

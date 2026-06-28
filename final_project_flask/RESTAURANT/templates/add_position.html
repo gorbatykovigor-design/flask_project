@@ -1,0 +1,99 @@
+```html
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Додавання позиції | Luna Bistro</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+{% include '_admin_navigation.html' %}
+
+<div class="container">
+
+    <div class="form-card">
+
+        <h1>🍽 Додати нову позицію</h1>
+        <p class="subtitle">
+            Заповніть інформацію про нову страву або напій
+        </p>
+
+        <form method="post" enctype="multipart/form-data">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+            <label>Назва</label>
+            <input
+                type="text"
+                name="name"
+                placeholder="Наприклад: Стейк Рібай"
+                required
+            >
+
+            <label>Фотографія</label>
+            <input
+                type="file"
+                name="img"
+                accept="image/*"
+                required
+            >
+
+            <label>Інгредієнти</label>
+            <textarea
+                name="ingredients"
+                rows="3"
+                placeholder="Яловичина, масло, розмарин..."
+                required
+            ></textarea>
+
+            <label>Опис</label>
+            <textarea
+                name="description"
+                rows="4"
+                placeholder="Короткий опис страви..."
+                required
+            ></textarea>
+
+            <div class="row">
+
+                <div class="input-group">
+                    <label>Ціна (грн)</label>
+                    <input
+                        type="number"
+                        name="price"
+                        placeholder="250"
+                        min="1"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label>Вага (г)</label>
+                    <input
+                        type="number"
+                        name="weight"
+                        placeholder="350"
+                        min="1"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <button type="submit">
+                ➕ Додати позицію
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+```

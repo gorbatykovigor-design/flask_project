@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Меню | Luna Bistro</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 40px;
+            font-family: Georgia, serif;
+            background: #0b0b0b;
+            color: #f5e6c8;
+        }
+
+        h2 {
+            text-align: center;
+            color: #d4af37;
+            font-size: 42px;
+            letter-spacing: 3px;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .menu-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            transition: 0.4s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            border-color: #d4af37;
+            box-shadow: 0 20px 40px rgba(212,175,55,0.3);
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 2px solid #d4af37;
+        }
+
+        .menu-card h3 {
+            color: #d4af37;
+            font-size: 26px;
+            margin-top: 20px;
+        }
+
+        .menu-card p {
+            color: #ddd;
+            min-height: 70px;
+            line-height: 1.5;
+            font-size: 16px;
+        }
+
+        .menu-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: #111;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .menu-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212,175,55,0.5);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 30px;
+            }
+
+            .menu-card img {
+                height: 200px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h2>🌙 Меню Luna Bistro</h2>
+
+    <div class="menu-container">
+
+        {% for position in all_positions %}
+            <div class="menu-card">
+
+                <img src="/static/menu/{{ position.file_name }}" 
+                     alt="{{ position.name }}">
+
+                <h3>{{ position.name }}</h3>
+
+                <p>{{ position.ingredients }}</p>
+
+                <a class="menu-btn"
+                   href="/position/{{ position.name }}">
+                    Оглянути детальніше
+                </a>
+
+            </div>
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luna Bistro</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #0b0b0b;
+            color: #f5e6c8;
+            font-family: Georgia, serif;
+        }
+
+        /* Навігація */
+        .navbar {
+            background: rgba(0,0,0,0.85) !important;
+            border-bottom: 1px solid #d4af37;
+        }
+
+        .navbar-brand {
+            color: #d4af37 !important;
+            font-size: 28px;
+            letter-spacing: 2px;
+        }
+
+        .btn-outline-light {
+            border-color: #d4af37;
+            color: #d4af37;
+        }
+
+        .btn-outline-light:hover {
+            background: #d4af37;
+            color: black;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            border: none;
+            color: black;
+            font-weight: bold;
+        }
+
+        .btn-warning:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Головна секція */
+        .hero {
+            margin-top: 80px;
+        }
+
+        .hero h1 {
+            color: #d4af37;
+            font-size: 4rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            color: #ddd;
+            font-size: 1.3rem;
+        }
+
+        .hero img {
+            width: 100%;
+            max-width: 900px;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 25px;
+            border: 2px solid #d4af37;
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.35);
+        }
+
+        /* Переваги */
+        .features {
+            margin-top: 80px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(212,175,55,0.4);
+            border-radius: 20px;
+            padding: 30px;
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #d4af37;
+            box-shadow: 0 15px 35px rgba(212,175,55,0.25);
+        }
+
+        .feature-card h3 {
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-size: 1.7rem;
+        }
+
+        .feature-card p {
+            color: #d5d5d5;
+            font-size: 1.05rem;
+        }
+
+        /* Адаптація */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero img {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Навігація -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/home">
+                🌙 Luna Bistro
+            </a>
+
+            <div class="ms-auto">
+                <a href="/login" class="btn btn-outline-light me-2">
+                    Увійти
+                </a>
+
+                <a href="/register" class="btn btn-warning">
+                    Реєстрація
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Головна секція -->
+    <div class="container text-center hero">
+
+        <h1 class="fw-bold">
+            Ласкаво просимо<br>
+            до Luna Bistro
+        </h1>
+
+        <p class="mt-4">
+            Вишукана кухня, найкращі інгредієнти та атмосфера,
+            створена для незабутніх вечорів.
+        </p>
+
+        <img
+            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4"
+            class="mt-5"
+            alt="Luna Bistro">
+    </div>
+
+
+    <!-- Переваги -->
+    <div class="container features">
+
+        <div class="row g-4 text-center">
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <h3>🍽️ Авторські страви</h3>
+                    <p>
+                        Наші шеф-кухарі створюють унікальні рецепти
+                        з найкращих сезонних продуктів.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <h3>⭐ Найвища якість</h3>
+                    <p>
+                        Кожна страва проходить ретельний контроль,
+                        щоб подарувати вам бездоганний смак.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <h3>🍷 Розкішна атмосфера</h3>
+                    <p>
+                        Затишний інтер'єр, м'яке освітлення та сервіс,
+                        який запам'ятається назавжди.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

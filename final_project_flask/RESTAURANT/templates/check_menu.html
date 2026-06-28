@@ -1,0 +1,257 @@
+```html
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адміністрування меню | Luna Bistro</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Segoe UI",sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg,#0f172a,#1e293b,#111827);
+            color:#fff;
+            padding:40px 20px;
+        }
+
+        .container{
+            max-width:1200px;
+            margin:auto;
+            background:rgba(255,255,255,.08);
+            backdrop-filter:blur(16px);
+            border:1px solid rgba(255,255,255,.15);
+            border-radius:20px;
+            padding:30px;
+            box-shadow:0 20px 45px rgba(0,0,0,.4);
+        }
+
+        h1{
+            text-align:center;
+            color:#fbbf24;
+            margin-bottom:30px;
+            font-size:2rem;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        thead{
+            background:#f59e0b;
+            color:#111827;
+        }
+
+        th,td{
+            padding:15px;
+            text-align:left;
+            border-bottom:1px solid rgba(255,255,255,.08);
+        }
+
+        tbody tr{
+            transition:.3s;
+        }
+
+        tbody tr:hover{
+            background:rgba(255,255,255,.08);
+        }
+
+        .status-active{
+            color:#22c55e;
+            font-weight:bold;
+        }
+
+        .status-inactive{
+            color:#ef4444;
+            font-weight:bold;
+        }
+
+        .actions{
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+        }
+
+        button{
+            border:none;
+            padding:10px 15px;
+            border-radius:10px;
+            cursor:pointer;
+            font-weight:bold;
+            transition:.3s;
+        }
+
+        .status-btn{
+            background:linear-gradient(135deg,#2563eb,#3b82f6);
+            color:white;
+        }
+
+        .status-btn:hover{
+            box-shadow:0 8px 20px rgba(59,130,246,.35);
+            transform:translateY(-2px);
+        }
+
+        .delete-btn{
+            background:linear-gradient(135deg,#dc2626,#ef4444);
+            color:white;
+        }
+
+        .delete-btn:hover{
+            box-shadow:0 8px 20px rgba(239,68,68,.35);
+            transform:translateY(-2px);
+        }
+
+        .empty{
+            text-align:center;
+            padding:40px;
+            color:#d1d5db;
+            font-size:18px;
+        }
+
+        @media(max-width:900px){
+
+            table,
+            thead,
+            tbody,
+            tr,
+            th,
+            td{
+                display:block;
+            }
+
+            thead{
+                display:none;
+            }
+
+            tr{
+                background:rgba(255,255,255,.08);
+                margin-bottom:20px;
+                padding:15px;
+                border-radius:15px;
+            }
+
+            td{
+                display:flex;
+                justify-content:space-between;
+                border:none;
+                padding:10px 0;
+            }
+
+            td:nth-child(1)::before{content:"ID";}
+            td:nth-child(2)::before{content:"Назва";}
+            td:nth-child(3)::before{content:"Опис";}
+            td:nth-child(4)::before{content:"Ціна";}
+            td:nth-child(5)::before{content:"Статус";}
+            td:nth-child(6)::before{content:"Дії";}
+
+            td::before{
+                color:#fbbf24;
+                font-weight:bold;
+            }
+
+            .actions{
+                width:100%;
+                flex-direction:column;
+            }
+
+            button{
+                width:100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+{% include '_admin_navigation.html' %}
+
+<div class="container">
+
+    <h1>🍽 Адміністрування меню</h1>
+
+    {% if all_positions %}
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Назва</th>
+                <th>Опис</th>
+                <th>Ціна</th>
+                <th>Статус</th>
+                <th>Дії</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for pos in all_positions %}
+
+        <tr>
+
+            <td>{{ pos.id }}</td>
+
+            <td>{{ pos.name }}</td>
+
+            <td>{{ pos.description }}</td>
+
+            <td>{{ pos.price }} грн</td>
+
+            <td>
+                {% if pos.active %}
+                    <span class="status-active">✅ Активний</span>
+                {% else %}
+                    <span class="status-inactive">❌ Неактивний</span>
+                {% endif %}
+            </td>
+
+            <td>
+
+                <form method="post" class="actions">
+
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="hidden" name="pos_id" value="{{ pos.id }}">
+
+                    <button class="status-btn" type="submit" name="change_status">
+                        🔄 Змінити статус
+                    </button>
+
+                    <button class="delete-btn" type="submit" name="delete_position">
+                        🗑 Видалити
+                    </button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+        <div class="empty">
+            📭 У меню ще немає жодної позиції.
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+```

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Замовлення | Luna Bistro</title>
+
+    <style>
+        body {
+            background: #0f0f0f;
+            color: #f5e6c8;
+            font-family: Georgia, serif;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #d4af37;
+            letter-spacing: 2px;
+        }
+
+        .order-container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid #d4af37;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: rgba(0,0,0,0.35);
+            border-left: 4px solid #d4af37;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 18px;
+        }
+
+        button, input[type="submit"] {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: #111;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 25px;
+        }
+
+        button:hover,
+        input[type="submit"]:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212,175,55,0.5);
+        }
+
+        .empty {
+            margin-top: 80px;
+            text-align: center;
+            color: #d4af37;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Luna Bistro</h1>
+
+    {% if basket %}
+
+        <div class="order-container">
+            <h2>Ваше замовлення</h2>
+
+            <ul>
+                {% for position in basket %}
+                    <li>
+                        <strong>{{ position }}</strong><br>
+                        Кількість: {{ basket[position] }}
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <form method="post">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <input type="submit" value="Оформити замовлення">
+            </form>
+        </div>
+
+    {% else %}
+
+        <h1 class="empty">
+            Ваш список замовлень пустий
+        </h1>
+
+    {% endif %}
+
+</body>
+</html>
